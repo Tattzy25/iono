@@ -1,0 +1,86 @@
+# MCP Agent Server Configuration
+
+# Server Settings
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  debug: true
+  cors_enabled: true
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+# Agent Configuration
+agents:
+  memory:
+    enabled: true
+    max_items: 1000
+    persistence: false
+    
+  file:
+    enabled: true
+    base_directory: "./data"
+    allowed_extensions:
+      - ".txt"
+      - ".json"
+      - ".yaml"
+      - ".md"
+    max_file_size: "10MB"
+    
+  llm:
+    enabled: true
+    default_model: "llama3.2"
+    timeout: 30
+    max_tokens: 2048
+    temperature: 0.7
+    
+  groq:
+    enabled: true
+    default_model: "llama-3.1-70b-versatile"
+    timeout: 30
+    max_tokens: 2048
+    temperature: 0.7
+    
+  orchestrator:
+    enabled: true
+    default_timeout: 30
+    retry_attempts: 3
+    retry_delay: 1
+
+# Registry Settings
+registry:
+  auto_discovery: true
+  health_check_interval: 60
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/mcp_server.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Security Settings
+security:
+  api_key_required: false
+  rate_limiting:
+    enabled: false
+    requests_per_minute: 60
+  
+# External Services
+external_services:
+  ollama:
+    base_url: "http://localhost:11434"
+    health_check: "/api/tags"
+    
+  groq:
+    base_url: "https://api.groq.com/openai/v1"
+    health_check: "/models"
+
+# Feature Flags
+features:
+  streaming: false
+  events: false
+  metrics: true
+  health_checks: true

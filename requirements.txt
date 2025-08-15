@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+requests
+pydantic
+psycopg2-binary
+supabase
+aiofiles
+python-multipart
+opencv-python
+pytesseract
+numpy
